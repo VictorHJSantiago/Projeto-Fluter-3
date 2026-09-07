@@ -1,635 +1,1032 @@
 <div align="center">
 
-<img src="https://storage.googleapis.com/cms-storage-bucket/0dbfcc7a59cd1cf16282.png" alt="Flutter Logo" width="110" />
+**🌐 Choose Language / Selecione o Idioma / Elija el Idioma**
 
-# 📱 Proyecto Flutter 3 — Contador Stateful
-
-**Un proyecto de demostración fundamental que explora los conceptos centrales de**
-**`StatefulWidget` y la gestión de estado con `setState()` en Flutter.**
-
-<br>
-
-![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
-![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
-![Material Design](https://img.shields.io/badge/Material%20Design-757575?style=for-the-badge&logo=materialdesign&logoColor=white)
-![Status](https://img.shields.io/badge/Estado-Completo_(Demo)-brightgreen?style=for-the-badge)
-![License](https://img.shields.io/badge/Licencia-MIT-blue?style=for-the-badge)
-![PRs](https://img.shields.io/badge/PRs-Welcome-ff69b4?style=for-the-badge)
-
-<br>
-
-### 🌐 Choose Language / Selecione o idioma / Elija el idioma
-
-[![English](https://img.shields.io/badge/ENGLISH-README.MD-blue?style=for-the-badge)](./README.md)
-[![Português](https://img.shields.io/badge/PORTUGU%C3%8AS-README__PT.MD-green?style=for-the-badge)](./README_PT.md)
-[![Español](https://img.shields.io/badge/ESPA%C3%91OL-CURRENT-yellow?style=for-the-badge)](./README_ES.md)
+[![🇺🇸 English](https://img.shields.io/badge/🇺🇸%20English-README.md-005CA5?style=for-the-badge)](README.md)&nbsp;&nbsp;&nbsp;[![🇧🇷 Português](https://img.shields.io/badge/🇧🇷%20Português-README__PT.md-009C3B?style=for-the-badge)](README_PT.md)&nbsp;&nbsp;&nbsp;[![🇪🇸 Español](https://img.shields.io/badge/🇪🇸%20Español-Actual-C60B1E?style=for-the-badge)](README_ES.md)
 
 </div>
 
 ---
 
-## 📖 Sobre el Proyecto
+<div align="center">
 
-> Este repositorio contiene la aplicación **"Contador"** — el punto de partida estándar de Flutter, reimaginado como una **lección fundamental** sobre la diferencia entre Widgets sin estado (Stateless) y con estado (Stateful).
-
-El objetivo central es demostrar cómo la **UI (Interfaz de Usuario)** puede reaccionar y reconstruirse dinámicamente en respuesta a una interacción del usuario, modificando un dato interno — el **estado** de la aplicación.
-
-Simple en apariencia, poderoso en los conceptos que enseña. Además del código en sí, este README documenta el proyecto siguiendo un **proceso ligero de ingeniería de software** (requisitos, casos de uso, matriz de trazabilidad, SRS y diagramas UML), sirviendo también como referencia didáctica de análisis y diseño de software.
+```
+██████╗ ██████╗  ██████╗      ██╗███████╗████████╗ ██████╗
+██╔══██╗██╔══██╗██╔═══██╗     ██║██╔════╝╚══██╔══╝██╔═══██╗
+██████╔╝██████╔╝██║   ██║     ██║█████╗     ██║   ██║   ██║
+██╔═══╝ ██╔══██╗██║   ██║██   ██║██╔══╝     ██║   ██║   ██║
+██║     ██║  ██║╚██████╔╝╚█████╔╝███████╗   ██║   ╚██████╔╝
+╚═╝     ╚═╝  ╚═╝ ╚═════╝  ╚════╝ ╚══════╝   ╚═╝    ╚═════╝
+      Andamio Multiplataforma Flutter — Demo de SharedPreferences (Sin Construir)
+```
 
 ---
 
-<details>
-<summary>📚 <b>Tabla de Contenidos</b> (clic para expandir)</summary>
+[![Flutter](https://img.shields.io/badge/Flutter-%3E%3D3.24.0-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev/)
+[![Dart](https://img.shields.io/badge/Dart%20SDK-%3E%3D3.6.1%20%3C4.0.0-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev/)
+[![shared_preferences](https://img.shields.io/badge/shared__preferences-2.3.5-13B9FD?style=for-the-badge)](https://pub.dev/packages/shared_preferences)
+[![google_fonts](https://img.shields.io/badge/google__fonts-4.0.5-4285F4?style=for-the-badge&logo=googlefonts&logoColor=white)](https://pub.dev/packages/google_fonts)
+[![Plataformas](https://img.shields.io/badge/Plataformas-Android%20|%20iOS%20|%20Web%20|%20Windows%20|%20macOS-8B5CF6?style=for-the-badge)]()
+[![Estado](https://img.shields.io/badge/Estado-Solo%20Andamio-E53935?style=for-the-badge)]()
 
-- [✨ Conceptos Principales](#-conceptos-principales)
-- [🛠️ Stack Tecnológico](#️-stack-tecnológico)
-- [📋 1. Requisitos](#-1-requisitos)
-  - [1.1 Requisitos Funcionales (RF)](#11-requisitos-funcionales-rf)
-  - [1.2 Requisitos No Funcionales (RNF)](#12-requisitos-no-funcionales-rnf)
-  - [1.3 Reglas de Negocio (RN)](#13-reglas-de-negocio-rn)
-  - [1.4 Requisitos de Dominio](#14-requisitos-de-dominio)
-  - [1.5 Requisitos de Datos](#15-requisitos-de-datos)
-  - [1.6 Requisitos de Interfaz](#16-requisitos-de-interfaz)
-- [🎯 2. Casos de Uso](#-2-casos-de-uso)
-- [🔗 3. Matriz de Trazabilidad de Requisitos](#-3-matriz-de-trazabilidad-de-requisitos)
-- [📄 4. Documento de Especificación de Requisitos de Software (SRS)](#-4-documento-de-especificación-de-requisitos-de-software-srs)
-- [🗺️ 5. Diagramas UML y Estructurales](#️-5-diagramas-uml-y-estructurales)
-  - [5.1 Diagrama de Casos de Uso](#51-diagrama-de-casos-de-uso)
-  - [5.2 Diagrama de Clases](#52-diagrama-de-clases)
-  - [5.3 Diagrama de Secuencia](#53-diagrama-de-secuencia)
-  - [5.4 Diagrama de Actividades](#54-diagrama-de-actividades)
-  - [5.5 Diagrama de Máquina de Estados](#55-diagrama-de-máquina-de-estados)
-  - [5.6 Diagrama de Componentes](#56-diagrama-de-componentes)
-- [🏗️ 6. Diagrama de Arquitectura y Diagrama de Flujo](#️-6-diagrama-de-arquitectura-y-diagrama-de-flujo)
-- [🔑 El Corazón del Estado — Análisis del Código](#-el-corazón-del-estado--análisis-del-código)
-- [🚀 Primeros Pasos](#-primeros-pasos)
-- [📂 Estructura de Archivos](#-estructura-de-archivos)
-- [🤝 Cómo Contribuir](#-cómo-contribuir)
-- [👨‍💻 Autor](#-autor)
-- [📄 Licencia](#-licencia)
+<br/>
+
+> **Un andamio multiplataforma generado por `flutter create`, cuyo propósito declarado**
+> es demostrar SharedPreferences, pero cuyo directorio de código `lib/` nunca fue escrito.
+
+<br/>
+
+![Archivos en lib/](https://img.shields.io/badge/Archivos%20en%20lib%2F-0-E53935?style=flat-square)
+![Runners de plataforma](https://img.shields.io/badge/Runners%20de%20plataforma-5-10B981?style=flat-square)
+![Deps declaradas](https://img.shields.io/badge/Dependencias%20declaradas-2-FCC624?style=flat-square)
+![Archivos de prueba](https://img.shields.io/badge/Archivos%20de%20prueba-1%20(roto)-E53935?style=flat-square)
+
+</div>
+
+---
+
+## 📑 Tabla de Contenidos
+
+<details>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
+
+<table>
+<tr>
+<td valign="top" width="50%">
+
+**🏗️ Sistema**
+- [Visión General](#-visión-general)
+- [Arquitectura del Sistema](#-arquitectura-del-sistema)
+- [Stack Tecnológico](#-stack-tecnológico)
+- [Patrones de Diseño](#-patrones-de-diseño-aplicados)
+- [Estructura del Proyecto](#-estructura-del-proyecto)
+
+**📦 Módulos**
+- [Runner Android](#-runner-android--mainactivitykt)
+- [Runner iOS](#-runner-ios--appdelegateswift)
+- [Runner macOS](#-runner-macos--appdelegateswift)
+- [Runner Windows](#-runner-windows--flutter_windowcpp)
+- [Runner Web](#-runner-web--indexhtml--manifestjson)
+- [Prueba de Widget](#-prueba-de-widget--widget_testdart)
+- [Capa lib/ Ausente](#-capa-lib-ausente)
+
+</td>
+<td valign="top" width="50%">
+
+**💼 Negocio**
+- [Reglas de Negocio](#-reglas-de-negocio)
+- [Requisitos Funcionales](#-requisitos-funcionales)
+- [Requisitos No Funcionales](#-requisitos-no-funcionales)
+
+**📐 Diseño**
+- [Modelo de Datos](#-modelo-de-datos)
+- [Flujos del Sistema](#-flujos-del-sistema)
+
+**🔐 Seguridad & Operaciones**
+- [Seguridad](#-seguridad)
+- [Instalación & Ejecución](#-instalación--ejecución)
+- [Pruebas Automatizadas](#-pruebas-automatizadas)
+- [Métricas & Monitoreo](#-métricas--monitoreo)
+- [Limitaciones Conocidas](#-limitaciones-conocidas)
+
+</td>
+</tr>
+</table>
+
+---
 
 </details>
 
+## 🌟 Visión General
+
+<details>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
+
+**Projeto-Fluter-3** (nombre del paquete `projeto_3`) es un proyecto Flutter cuyo `pubspec.yaml` declara su propósito en una línea: *"A new Flutter project to demonstrate SharedPreferences."* El manifiesto declara `shared_preferences: ^2.2.2` y `google_fonts: ^4.0.4` como dependencias directas, junto con la dependencia de desarrollo estándar `flutter_test`.
+
+Sin embargo, el repositorio, tal como está hoy, **no contiene ningún directorio `lib/`**. No existe `main.dart`, no existe un widget `MyApp`, no existe ninguna pantalla, no hay uso de `SharedPreferences.getInstance()` ni de `GoogleFonts`. Lo que existe es exactamente lo que produce `flutter create --platforms=android,ios,web,windows,macos` antes de agregar una sola línea de código de aplicación: los runners nativos por plataforma (`android/`, `ios/`, `macos/`, `windows/`, `web/`), el andamiaje de compilación Gradle/Xcode/CMake que los envuelve, y un único archivo de prueba generado, `test/widget_test.dart`, que aún importa la plantilla del contador (`package:projeto_3/main.dart`), la cual no existe en este repositorio.
+
+Este README documenta el proyecto **tal como realmente existe en disco**: un andamio multiplataforma con una intención declarada pero no implementada. Cada sección a continuación que normalmente describiría el comportamiento de la aplicación describe en su lugar, o bien el andamiaje real de los runners nativos que acompaña a todo proyecto Flutter, o bien el comportamiento planificado de SharedPreferences/Google Fonts implícito en `pubspec.yaml`, marcado explícitamente como **no implementado**.
+
+### 🎯 Objetivos del Sistema
+
+| Objetivo | Descripción |
+|-----------|-------------|
+| 📦 **Intención declarada** | Descripción de `pubspec.yaml`: demostrar la persistencia con `SharedPreferences` en Flutter |
+| 🗄️ **Persistencia planificada** | Almacenamiento local clave-valor vía `shared_preferences: ^2.2.2` (resuelto 2.3.5) — declarado, sin usar |
+| 🔤 **Tipografía planificada** | Fuentes personalizadas vía `google_fonts: ^4.0.4` (resuelto 4.0.5) — declarado, sin usar |
+| 🤖 **Runner Android** | Activity de lanzamiento basada en `FlutterActivity`, paquete `com.example.projeto_3` |
+| 🍏 **Runner iOS** | Lanzador basado en `FlutterAppDelegate`, workspace de Xcode en `ios/` |
+| 🖥️ **Runner macOS** | Lanzador `FlutterAppDelegate` (`FlutterMacOS`), proyecto Xcode en `macos/` |
+| 🪟 **Runner Windows** | Host `FlutterWindow` Win32 en C++ en `windows/runner/` |
+| 🌐 **Runner Web** | `index.html` estático + `manifest.json` PWA en `web/` |
+| 🧪 **Prueba generada** | `test/widget_test.dart`, la prueba de contador sin editar de `flutter create` |
+| ⚠️ **Núcleo ausente** | Sin directorio `lib/`, sin `main.dart`, sin widgets, sin lógica de negocio en ningún lugar del repositorio |
+
 ---
 
-## ✨ Conceptos Principales
+</details>
 
-> Este proyecto demuestra los pilares de la arquitectura reactiva de Flutter de forma clara y progresiva.
+## 🏗️ Arquitectura del Sistema
 
-| Concepto | Clase / Método | Descripción |
-|:---------|:---------------:|:----------|
-| 🧱 **StatelessWidget** | `MyApp` | Widget inmutable — sus propiedades no cambian después de su creación. Ideal para la estructura estática de la aplicación. |
-| 🔄 **StatefulWidget** | `MyHomePage` | Widget que mantiene un **estado mutable** a lo largo del tiempo (ej.: el valor del contador). |
-| 📦 **State Object** | `_MyHomePageState` | Objeto que almacena la información mutable — la variable `_counter`. |
-| ⚡ **setState()** | `setState()` | Función vital que **notifica a Flutter** sobre cambios de estado, activando el método `build()` para redibujar la UI. |
-| 🌳 **Árbol de Widgets** | `Scaffold → AppBar → Center → Column → Text` | Estructura jerárquica que define el diseño visual de la pantalla. |
-| 👆 **Interactividad** | `onPressed` | Captura eventos del usuario en el `FloatingActionButton` para activar la lógica de negocio. |
+<details>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
+
+### Diagrama de Módulos
+
+```mermaid
+flowchart TB
+    subgraph MISSING["❌  AUSENTE — CAPA DE APLICACIÓN DART/FLUTTER (lib/)"]
+        direction LR
+        NOMAIN["🚫 lib/main.dart\n─────────────\nNo existe\nSin widget MyApp\nSin llamada runApp()"]
+        NOSTATE["🚫 Estado / Pantallas\n─────────────\nSin StatefulWidget\nSin navegación\nSin UI más allá del predeterminado"]
+    end
+
+    subgraph DECLARED["📦  DEPENDENCIAS DECLARADAS  (pubspec.yaml, sin usar)"]
+        direction LR
+        SP["🗄️ shared_preferences\n^2.2.2 (resuelto 2.3.5)\n─────────────\nAlmacenamiento previsto\nNunca importado"]
+        GF["🔤 google_fonts\n^4.0.4 (resuelto 4.0.5)\n─────────────\nTipografía prevista\nNunca importado"]
+    end
+
+    subgraph RUNNERS["🤖  RUNNERS DE PLATAFORMA  (reales, generados por flutter create)"]
+        direction LR
+        AND["🤖 Android\nMainActivity.kt\n─────────────\nFlutterActivity\ncom.example.projeto_3"]
+        IOS["🍏 iOS\nAppDelegate.swift\n─────────────\nFlutterAppDelegate\nRunner.xcodeproj"]
+        MAC["🖥️ macOS\nAppDelegate.swift\n─────────────\nFlutterAppDelegate\nRunner.xcodeproj"]
+        WIN["🪟 Windows\nflutter_window.cpp\n─────────────\nWin32 FlutterWindow\nBuild CMake"]
+        WEB["🌐 Web\nindex.html\n─────────────\nflutter_bootstrap.js\nPWA manifest.json"]
+    end
+
+    subgraph FWK["⚙️  MOTOR/SDK FLUTTER  (externo, no es código del proyecto)"]
+        ENGINE["Flutter Engine\n─────────────\nRuntime Dart\nRenderizador Skia / Impeller\nRegistro de plugins"]
+    end
+
+    subgraph TEST["🧪  CAPA DE PRUEBAS"]
+        WT["test/widget_test.dart\n─────────────\nimporta package:projeto_3/main.dart\nFALLA — archivo ausente"]
+    end
+
+    AND --> ENGINE
+    IOS --> ENGINE
+    MAC --> ENGINE
+    WIN --> ENGINE
+    WEB --> ENGINE
+    ENGINE -.->|"cargaría"| NOMAIN
+    NOMAIN -.->|"importaría"| SP
+    NOMAIN -.->|"importaría"| GF
+    WT -.->|"importa (roto)"| NOMAIN
+
+    style MISSING fill:#3a1a1a,color:#fff,stroke:#e57373
+    style DECLARED fill:#3a2a1a,color:#fff,stroke:#ffb74d
+    style RUNNERS fill:#1e3a5f,color:#fff,stroke:#4a90d9
+    style FWK fill:#1a3a1a,color:#fff,stroke:#4caf50
+    style TEST fill:#2a1a3a,color:#fff,stroke:#ce93d8
+```
+
+### Capas de Arquitectura
+
+```mermaid
+flowchart LR
+    subgraph L1["🤖 Runners Nativos"]
+        A1["Android · iOS · macOS\nHosts Windows · Web"]
+    end
+    subgraph L2["⚙️ Flutter Engine"]
+        B1["Dart VM + Renderizador\n(SDK externo)"]
+    end
+    subgraph L3["❌ Aplicación (ausente)"]
+        C1["lib/main.dart\nNo existe"]
+    end
+    subgraph L4["🗄️ Persistencia Prevista"]
+        D1["SharedPreferences\nDeclarado, sin usar"]
+    end
+
+    L1 --> L2 --> L3 --> L4
+
+    style L1 fill:#1565C0,color:#fff
+    style L2 fill:#2E7D32,color:#fff
+    style L3 fill:#B71C1C,color:#fff
+    style L4 fill:#BF360C,color:#fff
+```
+
+> [!IMPORTANT]
+> Los recuadros `L3`/`AUSENTE` anteriores no son una simplificación: son literales. `find . -type f` sobre este repositorio devuelve cero archivos bajo `lib/`, porque el directorio no existe.
 
 ---
+
+</details>
 
 ## 🛠️ Stack Tecnológico
 
-> Tecnologías minimalistas, pero fundamentales — elegidas para mantener el enfoque total en los conceptos de estado.
+<details>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
 
-| Tecnología | Función en el Proyecto |
-|:-----------|:------------------|
-| **Flutter 3** | UI Toolkit de Google para construir apps nativas multiplataforma (Android, iOS, Web, Desktop). |
-| **Dart** | Lenguaje de programación moderno, optimizado para el desarrollo de UI reactiva. |
-| **setState()** | Método nativo de Flutter para gestionar el **estado local** del widget. |
-| **Material Design** | Biblioteca de componentes visuales: `Scaffold`, `AppBar`, `FloatingActionButton`. |
-| **Flutter SDK** | Herramientas de compilación para Android, iOS, Web, Linux, macOS y Windows. |
+<table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Tecnología</th>
+<th>Versión</th>
+<th>Propósito</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td rowspan="2"><strong>🧠 Lenguaje / SDK</strong></td>
+<td>Dart SDK</td>
+<td>&gt;=3.6.1 &lt;4.0.0</td>
+<td>Restricción declarada en <code>pubspec.yaml</code> <code>environment.sdk</code></td>
+</tr>
+<tr>
+<td>Flutter SDK</td>
+<td>&gt;=3.24.0 (de <code>pubspec.lock</code> <code>sdks.flutter</code>)</td>
+<td>Framework y herramienta usados para compilar/ejecutar el proyecto</td>
+</tr>
+<tr>
+<td rowspan="5"><strong>🤖 Runners de Plataforma</strong></td>
+<td>Android (Kotlin + Gradle)</td>
+<td>Gradle wrapper en <code>android/gradle/wrapper</code></td>
+<td><code>MainActivity.kt</code>, <code>app/build.gradle</code>, namespace <code>com.example.projeto_3</code></td>
+</tr>
+<tr>
+<td>iOS (Swift + Xcode)</td>
+<td>Proyecto Xcode</td>
+<td><code>AppDelegate.swift</code>, <code>Runner.xcodeproj</code>, configs <code>Flutter/</code> listas para CocoaPods</td>
+</tr>
+<tr>
+<td>macOS (Swift + Xcode)</td>
+<td>Proyecto Xcode</td>
+<td><code>AppDelegate.swift</code> (FlutterMacOS), <code>Runner.xcworkspace</code></td>
+</tr>
+<tr>
+<td>Windows (C++ + CMake)</td>
+<td>Build CMake</td>
+<td><code>flutter_window.cpp</code>, <code>win32_window.cpp</code>, <code>runner.exe.manifest</code></td>
+</tr>
+<tr>
+<td>Web (HTML/JS)</td>
+<td>PWA</td>
+<td><code>index.html</code>, <code>manifest.json</code>, conjunto de íconos en <code>web/icons/</code></td>
+</tr>
+<tr>
+<td rowspan="2"><strong>📦 Dependencias Declaradas (sin usar)</strong></td>
+<td>shared_preferences</td>
+<td>^2.2.2 declarado → 2.3.5 resuelto</td>
+<td>Persistencia local clave-valor prevista — no se encontró ningún import en el repositorio</td>
+</tr>
+<tr>
+<td>google_fonts</td>
+<td>^4.0.4 declarado → 4.0.5 resuelto</td>
+<td>Tipografía personalizada prevista — no se encontró ningún import en el repositorio</td>
+</tr>
+<tr>
+<td rowspan="4"><strong>🔗 Transitivas (vía shared_preferences)</strong></td>
+<td>shared_preferences_android</td>
+<td>2.4.1</td>
+<td>Implementación del canal de plataforma Android</td>
+</tr>
+<tr>
+<td>shared_preferences_foundation</td>
+<td>2.5.4</td>
+<td>Implementación del canal de plataforma iOS/macOS</td>
+</tr>
+<tr>
+<td>shared_preferences_windows / _linux</td>
+<td>2.4.1 / 2.4.1</td>
+<td>Implementaciones de escritorio basadas en archivos</td>
+</tr>
+<tr>
+<td>shared_preferences_web</td>
+<td>2.4.2</td>
+<td>Implementación vía <code>window.localStorage</code> del navegador</td>
+</tr>
+<tr>
+<td rowspan="1"><strong>🧪 Pruebas</strong></td>
+<td>flutter_test</td>
+<td>Empaquetado con el SDK</td>
+<td>Dependencia de desarrollo declarada; respalda el único archivo de prueba presente</td>
+</tr>
+<tr>
+<td rowspan="1"><strong>🧹 Lint</strong></td>
+<td>flutter_lints</td>
+<td>referenciado en <code>analysis_options.yaml</code></td>
+<td>Conjunto base de reglas del analyzer (no fijado en <code>pubspec.yaml</code> — ver Limitaciones Conocidas)</td>
+</tr>
+</tbody>
+</table>
 
 ---
-
-## 📋 1. Requisitos
-
-<details>
-<summary>▶ Clic para expandir los <b>Requisitos</b> (Funcionales, No Funcionales, Reglas de Negocio, Dominio, Datos, Interfaz)</summary>
-
-### 1.1 Requisitos Funcionales (RF)
-
-| ID | Requisito | Prioridad |
-|:---|:------------|:--------:|
-| **RF01** | El sistema debe inicializar y mostrar un valor de contador comenzando en `0`. | Alta |
-| **RF02** | El sistema debe incrementar el valor del contador exactamente en `1` cada vez que el usuario active el control de incremento (FloatingActionButton). | Alta |
-| **RF03** | El sistema debe mostrar el valor actual del contador en tiempo real, centrado en la pantalla principal. | Alta |
-| **RF04** | El sistema debe mostrar una barra superior (`AppBar`) con el título de la aplicación. | Media |
-| **RF05** | El sistema debe proporcionar un tooltip en el control de incremento describiendo su acción. | Baja |
-| **RF06** | El sistema debe reconstruir y redibujar automáticamente la UI cada vez que cambie el estado del contador. | Alta |
-
-### 1.2 Requisitos No Funcionales (RNF)
-
-| ID | Categoría | Requisito |
-|:---|:----------|:------------|
-| **RNF01** | Portabilidad | La aplicación debe ejecutarse en Android, iOS, Web, Windows, Linux y macOS desde una única base de código. |
-| **RNF02** | Usabilidad | La UI debe seguir las directrices de Material Design para mantener la consistencia visual. |
-| **RNF03** | Rendimiento | Las actualizaciones de estado deben reflejarse en pantalla dentro de un único frame (≈16ms / 60fps). |
-| **RNF04** | Mantenibilidad | El código debe usar null-safety de Dart y seguir las reglas de lint definidas en `analysis_options.yaml`. |
-| **RNF05** | Compatibilidad | La aplicación debe estar dirigida a Flutter SDK 3.x con una versión compatible de Dart SDK. |
-
-### 1.3 Reglas de Negocio (RN)
-
-| ID | Regla |
-|:---|:-----|
-| **RN01** | El contador **siempre comienza en `0`** cuando se inicia la aplicación. |
-| **RN02** | El contador **solo puede incrementarse**; no existe acción de decremento o reinicio en esta versión. |
-| **RN03** | El contador **no tiene un límite superior definido**, más allá del valor máximo del tipo `int` de Dart. |
-| **RN04** | El valor del contador es **volátil** — no se persiste y vuelve a `0` cada vez que se reinicia la aplicación. |
-
-### 1.4 Requisitos de Dominio
-
-| ID | Requisito |
-|:---|:------------|
-| **RDOM01** | La entidad central del dominio es el **Contador**, representado como un valor entero (`_counter`) mantenido por el objeto `State`. |
-| **RDOM02** | El modelo de dominio sigue el **patrón State** reactivo de Flutter: configuración inmutable (`Widget`) + datos mutables (`State`). |
-| **RDOM03** | No existen entidades de dominio externas (usuarios, sesiones, persistencia) — es un único ciclo de interacción autocontenido. |
-
-### 1.5 Requisitos de Datos
-
-| ID | Requisito |
-|:---|:------------|
-| **RDATO01** | El único dato gestionado por la aplicación es `_counter: int`. |
-| **RDATO02** | El ciclo de vida del dato está restringido al tiempo de vida en memoria del objeto `_MyHomePageState`; no se utiliza base de datos, archivo ni almacenamiento de red. |
-| **RDATO03** | No se requiere validación de datos, ya que el contador es controlado internamente y nunca recibe entrada externa o digitada. |
-
-### 1.6 Requisitos de Interfaz
-
-| ID | Requisito |
-|:---|:------------|
-| **RI01** | La pantalla principal debe contener una `AppBar` que muestre la propiedad `title` pasada a `MyHomePage`. |
-| **RI02** | La pantalla principal debe contener una `Column` centrada con dos widgets `Text`: una etiqueta estática y el valor dinámico del contador (estilo: `headlineMedium`). |
-| **RI03** | La pantalla principal debe contener un `FloatingActionButton` posicionado según los valores predeterminados de Material Design, con un ícono de "agregar" y un tooltip "Incrementar". |
-| **RI04** | Todo el texto de la interfaz debe proporcionarse mediante cadenas literales de Dart (sin archivos externos de i18n en esta versión). |
 
 </details>
 
----
-
-## 🎯 2. Casos de Uso
+## 🎨 Patrones de Diseño Aplicados
 
 <details>
-<summary>▶ Clic para expandir los <b>Casos de Uso</b></summary>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
 
-| ID | Nombre | Actor | Descripción |
-|:---|:-----|:------|:------------|
-| **UC01** | Iniciar Aplicación | Usuario | El usuario inicia la app; el sistema inicializa el estado y renderiza la UI inicial con el contador en 0. |
-| **UC02** | Incrementar Contador | Usuario | El usuario toca el botón flotante para aumentar el contador en uno. |
+Dado que no hay código de aplicación, ninguno de los patrones clásicos de UI/gestión de estado (BLoC, Provider, MVVM, Repository, etc.) puede observarse. La tabla a continuación documenta los patrones estructurales que **sí** están realmente presentes en el andamio generado, además de los que la intención declarada implica una vez que se escriba `lib/`.
 
-### UC01 — Iniciar Aplicación
+| Patrón | Dónde | Justificación |
+|---------|-------|-----------|
+| 🏭 **Salida de Plantilla / Generador** | Estructura completa del repositorio | Todo lo presente coincide literalmente con la plantilla predeterminada de `flutter create`, por plataforma |
+| 🧩 **Puente de Canal de Plataforma** | Paquetes transitivos `shared_preferences_android`, `_foundation`, `_windows`, `_web` | Patrón de plugin federado: una API Dart, N backends específicos de plataforma |
+| 🪟 **Host de Ventana Nativa** | `windows/runner/flutter_window.cpp`, `win32_window.cpp` | Envuelve el motor Flutter dentro de un bucle de mensajes Win32 nativo |
+| 🏛️ **Delegate** | `ios/Runner/AppDelegate.swift`, `macos/Runner/AppDelegate.swift` | Subclase `FlutterAppDelegate` que posee los callbacks del ciclo de vida de la app |
+| 🎬 **Host de Activity** | `android/.../MainActivity.kt` | Subclase `FlutterActivity` que aloja la vista Flutter dentro del ciclo de vida de Activity de Android |
+| ⚙️ **Registro de Plugin Generado** | `GeneratedPluginRegistrant.java`, `GeneratedPluginRegistrant.swift`, `generated_plugin_registrant.cc` | Codegen en tiempo de compilación que conecta cada plugin declarado a cada runner nativo |
+| ⬜ **Planificado: Instancia Singleton de Preferencias** | Estaría en `lib/main.dart` vía `SharedPreferences.getInstance()` | El patrón idiomático de acceso a la dependencia declarada — ausente |
+| ⬜ **Planificado: UI Declarativa (árbol de widgets)** | Estaría en `lib/main.dart` vía `MyApp extends StatelessWidget` | Composición estándar de Flutter — ausente |
 
-- **Actor:** Usuario
-- **Precondiciones:** La app está instalada/disponible en una plataforma soportada.
-- **Flujo principal:**
-  1. El usuario abre la aplicación.
-  2. `main()` llama a `runApp(MyApp())`.
-  3. `MyApp` construye un `MaterialApp` que contiene `MyHomePage`.
-  4. `createState()` inicializa `_counter = 0`.
-  5. `build()` renderiza el `Scaffold` con el contador en `0`.
-- **Postcondiciones:** La UI muestra `"0"`.
-
-### UC02 — Incrementar Contador
-
-- **Actor:** Usuario
-- **Precondiciones:** La app está en ejecución y el UC01 se completó.
-- **Flujo principal:**
-  1. El usuario toca el `FloatingActionButton`.
-  2. `onPressed` activa `_incrementCounter()`.
-  3. `setState()` incrementa `_counter`.
-  4. El framework llama a `build()` nuevamente.
-  5. La UI muestra el nuevo valor.
-- **Flujo alternativo:** Ninguno.
-- **Postcondiciones:** El contador mostrado es igual al valor anterior + 1.
+---
 
 </details>
 
----
-
-## 🔗 3. Matriz de Trazabilidad de Requisitos
+## 📁 Estructura del Proyecto
 
 <details>
-<summary>▶ Clic para expandir la <b>Matriz de Trazabilidad</b></summary>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
 
-| Requisito | Descripción | Caso de Uso | Diagrama(s) Relacionado(s) | Método de Verificación |
-|:------------|:-------------|:--------:|:--------------------|:---------------------|
-| RF01 | Contador inicial = 0 | UC01 | Secuencia, Máquina de Estados | Test de widget |
-| RF02 | Incremento al tocar | UC02 | Secuencia, Actividades, Clases | Test de widget (`widget_test.dart`) |
-| RF03 | Visualización del valor del contador | UC01, UC02 | Componentes, Clases | Inspección visual / test de widget |
-| RF04 | AppBar con título | UC01 | Componentes | Inspección visual |
-| RF05 | Tooltip en el FAB | UC02 | Componentes | Inspección visual |
-| RF06 | Reconstrucción de la UI al cambiar el estado | UC02 | Secuencia, Máquina de Estados, Actividades | Test de widget |
-| RNF01 | Soporte multiplataforma | UC01 | Componentes, Arquitectura | Build manual por plataforma |
-| RNF02 | Cumplimiento de Material Design | UC01, UC02 | Componentes | Inspección visual |
-| RNF03 | Actualización de estado a 60fps | UC02 | Secuencia | Profiling de rendimiento |
-| RN01 | El contador inicia en 0 | UC01 | Máquina de Estados | Test de widget |
-| RN02 | El contador solo se incrementa | UC02 | Actividades | Revisión de código |
-
-</details>
-
----
-
-## 📄 4. Documento de Especificación de Requisitos de Software (SRS)
-
-<details>
-<summary>▶ Clic para expandir el <b>Resumen del SRS</b> (estilo IEEE 830)</summary>
-
-### 4.1 Introducción
-
-- **Propósito:** Definir el comportamiento funcional y no funcional de la app de demostración "Contador Stateful".
-- **Alcance:** Una aplicación Flutter de pantalla única que demuestra `StatefulWidget` y `setState()`.
-- **Definiciones:** *RF* = Requisito Funcional, *RNF* = Requisito No Funcional, *RN* = Regla de Negocio, *FAB* = Floating Action Button.
-- **Referencias:** [Documentación de Flutter](https://docs.flutter.dev), [Guías de Material Design](https://m3.material.io).
-
-### 4.2 Descripción General
-
-- **Perspectiva del producto:** Aplicación educativa independiente, sin sistemas o APIs externas.
-- **Funciones del producto:** Mostrar e incrementar un contador entero en memoria (ver [§1.1](#11-requisitos-funcionales-rf)).
-- **Características de los usuarios:** Usuarios finales / estudiantes que aprenden gestión de estado en Flutter — no se requiere conocimiento técnico especial para operar la app.
-- **Restricciones:** Debe ejecutarse en las plataformas listadas en [§1.2 RNF01](#12-requisitos-no-funcionales-rnf); construida con Flutter 3.x / Dart.
-- **Suposiciones y dependencias:** Depende únicamente del Flutter SDK; no se requieren paquetes de terceros (`pubspec.yaml` no tiene dependencias externas).
-
-### 4.3 Requisitos Específicos
-
-Todos los requisitos específicos están detallados en la [Sección 1 — Requisitos](#-1-requisitos) (Funcionales, No Funcionales, Reglas de Negocio, Dominio, Datos e Interfaz).
-
-### 4.4 Verificación
-
-Los requisitos de comportamiento se verifican mediante el test de widget ubicado en `test/widget_test.dart`, que valida que el contador inicia en `0` y se incrementa a `1` después de tocar el `FloatingActionButton`.
-
-</details>
-
----
-
-## 🗺️ 5. Diagramas UML y Estructurales
-
-<details>
-<summary>▶ Clic para expandir los <b>Diagramas UML y Estructurales</b> (renderizados con Mermaid)</summary>
-
-### 5.1 Diagrama de Casos de Uso
-
-```mermaid
-graph LR
-    User((👤 Usuario))
-    subgraph "Counter App"
-        UC1([Iniciar Aplicación])
-        UC2([Incrementar Contador])
-    end
-    User --> UC1
-    User --> UC2
-    UC2 -. extends .-> UC1
+```
+Projeto-Fluter-3/
+│
+├── 📄 pubspec.yaml                       # Manifiesto: nombre projeto_3, 2 deps declaradas, sin entrypoint lib/ garantizado
+├── 📄 pubspec.lock                       # Grafo de dependencias resuelto (shared_preferences 2.3.5, google_fonts 4.0.5)
+├── 📄 analysis_options.yaml              # Incluye package:flutter_lints/flutter.yaml, sin reglas personalizadas
+├── 📄 .gitignore                         # Ignores estándar de Flutter
+├── 📄 projeto_3.iml                      # Archivo de módulo IntelliJ/Android Studio
+│
+├── ❌ lib/                                # NO EXISTE — sin main.dart, sin código de aplicación alguno
+│
+├── 📂 test/
+│   └── 📄 widget_test.dart               # ★ Prueba de contador generada — importa package:projeto_3/main.dart ausente
+│
+├── 📂 android/
+│   ├── 📄 build.gradle                   # Script de build Gradle raíz
+│   ├── 📄 settings.gradle                # Inclusión de módulos
+│   ├── 📄 gradle.properties              # Flags AndroidX / JVM
+│   ├── 📄 local.properties               # Ruta local del SDK (específica de la máquina)
+│   ├── 📄 gradlew / gradlew.bat          # Lanzadores del Gradle wrapper
+│   ├── 📂 gradle/wrapper/                # gradle-wrapper.jar + .properties
+│   └── 📂 app/
+│       ├── 📄 build.gradle               # Build del módulo: namespace com.example.projeto_3, minSdk=flutter.minSdkVersion
+│       └── 📂 src/
+│           ├── 📂 main/
+│           │   ├── 📄 AndroidManifest.xml        # Declara MainActivity + intent filter LAUNCHER
+│           │   ├── 📂 java/io/flutter/plugins/
+│           │   │   └── GeneratedPluginRegistrant.java  # Autogenerado, conecta plugins
+│           │   ├── 📂 kotlin/com/example/projeto_3/
+│           │   │   └── MainActivity.kt               # ★ Runner Android completo (5 líneas)
+│           │   └── 📂 res/                            # Fondo de lanzamiento, íconos mipmap, styles
+│           ├── 📂 debug/AndroidManifest.xml      # Overlay de manifest del flavor debug
+│           └── 📂 profile/AndroidManifest.xml    # Overlay de manifest del flavor profile
+│
+├── 📂 ios/
+│   ├── 📂 Runner/
+│   │   ├── 📄 AppDelegate.swift          # ★ Runner iOS completo (13 líneas)
+│   │   └── 📂 Assets.xcassets/           # Conjunto de íconos de la app
+│   └── 📂 Flutter/                       # Archivos xcconfig, script de exportación de plugins
+│
+├── 📂 macos/
+│   ├── 📂 Runner/
+│   │   ├── 📄 AppDelegate.swift          # ★ Runner macOS completo (13 líneas)
+│   │   ├── 📄 MainFlutterWindow.swift    # Host NSWindow para la vista Flutter
+│   │   └── 📂 Assets.xcassets/           # Conjunto de íconos de la app
+│   ├── 📂 RunnerTests/
+│   │   └── RunnerTests.swift             # Placeholder XCTest generado
+│   └── 📂 Runner.xcodeproj/, Runner.xcworkspace/
+│
+├── 📂 windows/
+│   ├── 📄 CMakeLists.txt                 # Build CMake de nivel superior
+│   └── 📂 runner/
+│       ├── 📄 flutter_window.cpp/.h      # ★ Host Win32 que embebe la vista Flutter
+│       ├── 📄 main.cpp                   # Entrypoint de Windows (WinMain)
+│       ├── 📄 win32_window.cpp/.h        # Clase base genérica de ventana Win32
+│       └── 📄 Runner.rc, resources/      # Ícono de la app, recurso de versión
+│
+├── 📂 web/
+│   ├── 📄 index.html                     # ★ Shell completo del runner web — carga flutter_bootstrap.js
+│   ├── 📄 manifest.json                  # Manifiesto PWA (nombre projeto_3, tema #0175C2)
+│   ├── 📄 favicon.png
+│   └── 📂 icons/                         # Íconos PWA 192/512 + variantes maskable
+│
+├── 📄 README.md                          # 🇺🇸 English (primary)
+├── 📄 README_PT.md                       # 🇧🇷 Português
+└── 📄 README_ES.md                       # 🇪🇸 Español
 ```
 
-### 5.2 Diagrama de Clases
+---
 
-```mermaid
-classDiagram
-    class StatelessWidget
-    class StatefulWidget
-    class State~T~
+</details>
 
-    class MyApp {
-        +build(BuildContext) Widget
-    }
-    class MyHomePage {
-        +String title
-        +createState() State
-    }
-    class _MyHomePageState {
-        -int _counter
-        +_incrementCounter() void
-        +build(BuildContext) Widget
-    }
+## 📦 Módulos del Sistema
 
-    StatelessWidget <|-- MyApp
-    StatefulWidget <|-- MyHomePage
-    State <|-- _MyHomePageState
-    MyHomePage --> _MyHomePageState : creates
-    MyApp --> MyHomePage : contains
+<details>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
+
+Dado que `lib/` está ausente, no hay módulos de aplicación Dart que documentar. Las subsecciones a continuación cubren cada archivo fuente **real** del repositorio: los cinco runners de plataforma, el único archivo de prueba y — explícitamente — la capa ausente que debería existir.
+
+### 🤖 Runner Android — `MainActivity.kt`
+
+```kotlin
+package com.example.projeto_3
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity: FlutterActivity()
 ```
 
-### 5.3 Diagrama de Secuencia
+| Responsabilidad | Detalle |
+|-----------------|--------|
+| Clase | `MainActivity`, extiende `FlutterActivity`, cero overrides |
+| Paquete | `com.example.projeto_3` |
+| Registro en el manifest | `AndroidManifest.xml`, launch mode `singleTop`, `flutterEmbedding=2` |
+| Total de líneas | 5 |
+
+---
+
+### 🍏 Runner iOS — `AppDelegate.swift`
+
+| Responsabilidad | Detalle |
+|-----------------|--------|
+| Clase | `AppDelegate`, extiende `FlutterAppDelegate`, entrypoint `@main` |
+| Override | `application(_:didFinishLaunchingWithOptions:)` — registra plugins generados, luego delega a `super` |
+| Proyecto | `ios/Runner.xcodeproj`, configs en `ios/Flutter/*.xcconfig` |
+| Total de líneas | 13 |
+
+---
+
+### 🖥️ Runner macOS — `AppDelegate.swift`
+
+| Responsabilidad | Detalle |
+|-----------------|--------|
+| Clase | `AppDelegate`, extiende `FlutterAppDelegate` (FlutterMacOS) |
+| Overrides | `applicationShouldTerminateAfterLastWindowClosed` → `true`; `applicationSupportsSecureRestorableState` → `true` |
+| Archivo compañero | `MainFlutterWindow.swift` — la subclase `NSWindow` que realmente aloja la vista Flutter |
+| Total de líneas | 13 |
+
+---
+
+### 🪟 Runner Windows — `flutter_window.cpp`
+
+| Responsabilidad | Detalle |
+|-----------------|--------|
+| Clase | `FlutterWindow`, extiende `Win32Window` |
+| `OnCreate()` | Construye `flutter::FlutterViewController`, registra plugins, muestra la ventana en el primer frame |
+| `MessageHandler()` | Reenvía mensajes de Win32 al controller de Flutter; recarga fuentes del sistema en `WM_FONTCHANGE` |
+| Entrypoint | `windows/runner/main.cpp` (`wWinMain`) |
+| Total de líneas | 65 |
+
+---
+
+### 🌐 Runner Web — `index.html` + `manifest.json`
+
+| Responsabilidad | Detalle |
+|-----------------|--------|
+| Bootstrap | `<script src="flutter_bootstrap.js" async>` — generado en tiempo de compilación, no versionado |
+| Título / descripción | `projeto_3` / *"A new Flutter project."* (predeterminado de la plantilla, sin actualizar) |
+| Manifiesto PWA | Visualización `standalone`, tema `#0175C2`, cuatro tamaños de ícono incluyendo variantes maskable |
+| Shell de la app | Ningún HTML personalizado más allá del punto de montaje de Flutter — el resto es generado por el framework |
+
+---
+
+### 🧪 Prueba de Widget — `widget_test.dart`
+
+| Responsabilidad | Detalle |
+|-----------------|--------|
+| Ubicación | `test/widget_test.dart` |
+| Imports | `package:flutter/material.dart`, `package:flutter_test/flutter_test.dart`, **`package:projeto_3/main.dart`** |
+| Cuerpo de la prueba | `pumpWidget(const MyApp())`, espera `'0'`, toca `Icons.add`, espera `'1'` — el smoke test de contador sin editar de `flutter create` |
+| Estado real | **No compila.** `package:projeto_3/main.dart` no existe en este repositorio, por lo que `flutter test` falla en la etapa de análisis/compilación antes de que se ejecute ninguna aserción |
+
+---
+
+### ❌ Capa `lib/` Ausente
+
+| Qué debería estar aquí | Por qué importa |
+|----------------------|-----------------|
+| `lib/main.dart` | Entrypoint; sin él, `flutter run` falla de inmediato con "Target file lib/main.dart not found" |
+| Un widget `MyApp` (`StatelessWidget`/`StatefulWidget`) | Referenciado por nombre en `test/widget_test.dart`; no existe |
+| Un punto de llamada a `SharedPreferences.getInstance()` | Cumpliría la dependencia declarada en `pubspec.yaml` y la descripción declarada del proyecto |
+| Un uso de `GoogleFonts.<family>()` | Cumpliría la segunda dependencia declarada |
+| Cualquier pantalla, formulario o contador/configuración persistida | No existe ninguno; el objetivo "demostrar SharedPreferences" está completamente incumplido en el código |
+
+---
+
+</details>
+
+## 💼 Reglas de Negocio
+
+<details>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
+
+No hay lógica de negocio en este repositorio: ningún archivo fuente Dart evalúa una regla, valida entradas o ramifica según estado almacenado, porque no existe ningún archivo fuente Dart fuera de la prueba rota. La tabla a continuación documenta lo que hoy cumple el papel de "reglas" (restricciones de empaquetado/compilación) y lo que la intención declarada implica una vez implementada.
+
+### 📦 Restricciones Reales (presentes hoy)
+
+| # | Regla | Aplicación |
+|---|------|-------------|
+| RN-01 | El nombre del paquete es fijo en `projeto_3` | Campo `name:` de `pubspec.yaml`; referenciado por el import de `test/widget_test.dart` |
+| RN-02 | El SDK de Dart debe satisfacer `>=3.6.1 <4.0.0` | `pubspec.yaml` `environment.sdk`, aplicado por `pub get` / `flutter pub get` |
+| RN-03 | `shared_preferences` debe resolverse a `2.2.2 <= versión < 3.0.0` | Restricción caret `^2.2.2`; fijado en `2.3.5` en `pubspec.lock` |
+| RN-04 | `google_fonts` debe resolverse a `4.0.4 <= versión < 5.0.0` | Restricción caret `^4.0.4`; fijado en `4.0.5` en `pubspec.lock` |
+| RN-05 | La app no se publica | `publish_to: 'none'` en `pubspec.yaml` |
+
+### ⬜ Reglas Planificadas (implícitas por la descripción de `pubspec.yaml`, no implementadas)
+
+| # | Regla | Aplicación |
+|---|------|-------------|
+| RN-06 | Una preferencia/contador del usuario debería persistir entre reinicios de la app | Requeriría `SharedPreferences.setX()` / `getX()` en `lib/main.dart` — ausente |
+| RN-07 | La UI debería renderizarse con una tipografía de Google Fonts en lugar de la predeterminada del sistema | Requeriría `GoogleFonts.<family>TextTheme()` conectado a un tema `MaterialApp` — ausente |
+
+---
+
+</details>
+
+## ✅ Requisitos Funcionales
+
+<details>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
+
+| ID | Requisito | Prioridad | Estado |
+|----|-------------|----------|--------|
+| **RF-01** | El proyecto debe declarar un manifiesto Flutter válido | 🔴 Alta | ✅ Implementado |
+| **RF-02** | El proyecto debe resolver un grafo de dependencias consistente vía `pubspec.lock` | 🔴 Alta | ✅ Implementado |
+| **RF-03** | El proyecto debe proveer una activity de lanzamiento Android | 🔴 Alta | ✅ Implementado |
+| **RF-04** | El proyecto debe proveer un app delegate iOS | 🔴 Alta | ✅ Implementado |
+| **RF-05** | El proyecto debe proveer un app delegate y host de ventana macOS | 🟡 Media | ✅ Implementado |
+| **RF-06** | El proyecto debe proveer un host de ventana nativa Windows | 🟡 Media | ✅ Implementado |
+| **RF-07** | El proyecto debe proveer un shell PWA web con manifiesto e íconos | 🟡 Media | ✅ Implementado |
+| **RF-08** | El proyecto debe proveer un entrypoint `lib/main.dart` | 🔴 Alta | ⬜ Planificado |
+| **RF-09** | La aplicación debe definir un widget raíz `MaterialApp`/`MyApp` | 🔴 Alta | ⬜ Planificado |
+| **RF-10** | La aplicación debe renderizar al menos una pantalla | 🔴 Alta | ⬜ Planificado |
+| **RF-11** | La aplicación debe leer un valor de `SharedPreferences` al iniciar | 🔴 Alta | ⬜ Planificado |
+| **RF-12** | La aplicación debe escribir un valor en `SharedPreferences` ante una acción del usuario | 🔴 Alta | ⬜ Planificado |
+| **RF-13** | La aplicación debe persistir el valor entre reinicios de la app | 🔴 Alta | ⬜ Planificado |
+| **RF-14** | La aplicación debe aplicar una tipografía de Google Fonts a su tema | 🟡 Media | ⬜ Planificado |
+| **RF-15** | La prueba de widget incluida debe compilar y pasar | 🔴 Alta | ⚠️ Parcial — el archivo existe, no compila |
+| **RF-16** | El proyecto debe pasar el lint bajo `flutter_lints` | 🟡 Media | ⬜ Planificado — no verificable, sin código fuente para el lint |
+| **RF-17** | El proyecto debe compilar un APK debug vía `flutter build apk --debug` | 🔴 Alta | ⬜ Planificado — falla sin `lib/main.dart` |
+| **RF-18** | El proyecto debe compilar un paquete web de release vía `flutter build web` | 🟡 Media | ⬜ Planificado — falla sin `lib/main.dart` |
+| **RF-19** | El proyecto debe exponer un ícono de app en cada plataforma objetivo | 🟢 Baja | ✅ Implementado (assets de ícono predeterminados de Flutter presentes) |
+| **RF-20** | El proyecto no debe requerir permisos de red para demostrar persistencia local | 🟢 Baja | ✅ Implementado (ningún permiso `INTERNET` declarado) |
+
+---
+
+</details>
+
+## ⚡ Requisitos No Funcionales
+
+<details>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
+
+| ID | Categoría | Requisito | Objetivo |
+|----|----------|-------------|--------|
+| **RNF-01** | 🔧 Compilabilidad | `flutter pub get` debe tener éxito | 0 errores de resolución (verificado: `pubspec.lock` presente y consistente) |
+| **RNF-02** | 🔧 Compilabilidad | `flutter run` debe iniciar la app | ⬜ Falla actualmente: "Target file lib/main.dart not found" |
+| **RNF-03** | 🧪 Testeabilidad | `flutter test` debe compilar la suite de pruebas | ⬜ Falla actualmente en la etapa de análisis |
+| **RNF-04** | 📦 Huella | Las dependencias directas declaradas permanecen mínimas | 2 (shared_preferences, google_fonts) — cumplido |
+| **RNF-05** | 📱 Compatibilidad | Soportar 5 plataformas objetivo vía runners generados | Android, iOS, macOS, Windows, Web — todos presentes |
+| **RNF-06** | 🔐 Privacidad | Ningún permiso de red declarado en Android | `INTERNET` ausente de `AndroidManifest.xml` — cumplido |
+| **RNF-07** | 🧱 Mantenibilidad | La base de código debe permanecer pequeña y de propósito único, según su descripción | Actualmente 0 líneas de código de aplicación Dart |
+| **RNF-08** | 🧹 Calidad de Código | El análisis estático debe pasar bajo `flutter_lints` | ⬜ No verificable — sin `lib/` para analizar |
+| **RNF-09** | 🌍 Internacionalización | Las cadenas de la UI deberían ser externalizables | ⬜ N/A — no existe ninguna UI |
+| **RNF-10** | ♿ Accesibilidad | Los widgets deberían llevar etiquetas semánticas | ⬜ N/A — no existe ningún widget |
+| **RNF-11** | 🔁 Reproducibilidad | Las versiones de dependencias deben fijarse vía lockfile | `pubspec.lock` presente, 40 paquetes resueltos — cumplido |
+| **RNF-12** | 🖥️ Paridad de Escritorio | Los runners Windows/macOS deben compilar contra el mismo entrypoint `lib/` que móvil | ⬜ No verificable — entrypoint ausente |
+| **RNF-13** | 🌐 Paridad Web | El build web debe inicializar la misma app que los objetivos nativos | ⬜ No verificable — entrypoint ausente |
+
+---
+
+</details>
+
+## 🗄️ Modelo de Datos
+
+<details>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
+
+No hay base de datos, API ni modelo en memoria en este repositorio, porque no hay código de aplicación. Los únicos artefactos con forma de datos son el **grafo de dependencias resuelto** (`pubspec.lock`) y el almacenamiento clave-valor de SharedPreferences **previsto pero no implementado**, implícito en `pubspec.yaml`. Ambos se modelan a continuación, el segundo marcado explícitamente como planificado.
+
+### Diagrama Entidad-Relación
+
+```mermaid
+erDiagram
+    PUBSPEC ||--o{ RESOLVED_PACKAGE : "fija"
+    RESOLVED_PACKAGE ||--o| PLATFORM_IMPL : "federa a"
+    PUBSPEC ||--|| INTENDED_PREFS_STORE : "implica (no implementado)"
+
+    PUBSPEC {
+        string name "projeto_3"
+        string description "A new Flutter project to demonstrate SharedPreferences."
+        string version "1.0.0+1"
+        string sdkConstraint ">=3.6.1 <4.0.0"
+    }
+
+    RESOLVED_PACKAGE {
+        string name "shared_preferences | google_fonts | 38 transitivos"
+        string versionConstraint "rango caret declarado en pubspec.yaml"
+        string resolvedVersion "valor fijado en pubspec.lock"
+        string source "hosted (pub.dev) | sdk"
+    }
+
+    PLATFORM_IMPL {
+        string package "shared_preferences_android | _foundation | _windows | _linux | _web"
+        string version "2.4.1 | 2.5.4 | 2.4.1 | 2.4.1 | 2.4.2"
+    }
+
+    INTENDED_PREFS_STORE {
+        string key "no definida en ningún archivo fuente"
+        string valueType "no definido en ningún archivo fuente"
+        string status "PLANIFICADO — no existe lib/main.dart"
+    }
+```
+
+### Instantánea de Dependencias Resueltas (de `pubspec.lock`)
+
+| Paquete | Restricción | Resuelto | Fuente |
+|---------|-----------|----------|--------|
+| `shared_preferences` | `^2.2.2` | `2.3.5` | hosted, direct main |
+| `google_fonts` | `^4.0.4` | `4.0.5` | hosted, direct main |
+| `shared_preferences_android` | transitiva | `2.4.1` | hosted |
+| `shared_preferences_foundation` | transitiva | `2.5.4` | hosted |
+| `shared_preferences_web` | transitiva | `2.4.2` | hosted |
+| `shared_preferences_windows` | transitiva | `2.4.1` | hosted |
+| `shared_preferences_linux` | transitiva | `2.4.1` | hosted |
+| `flutter` / `flutter_test` | SDK | `0.0.0` (empaquetado con el SDK) | sdk |
+| Piso del SDK Dart / Flutter | `>=3.6.1 <4.0.0` / `>=3.24.0` | — | bloque `sdks:` |
+
+### Forma Clave-Valor Prevista para SharedPreferences (planificado, no implementado)
+
+| Campo | Tipo planificado | Estado |
+|-------|-------------|--------|
+| cualquier clave de preferencia | `String` | ⬜ No existe ningún nombre de clave en ninguna parte del repositorio |
+| cualquier valor de preferencia | `bool` \| `int` \| `double` \| `String` \| `List<String>` | ⬜ No existe ninguna llamada `SharedPreferences.setX()` |
+| backend de persistencia | Singleton `SharedPreferences` | ⬜ No existe ninguna llamada `SharedPreferences.getInstance()` |
+
+---
+
+</details>
+
+## 🔄 Flujos del Sistema
+
+<details>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
+
+Ningún flujo a nivel de aplicación (navegación, cambio de estado, ciclo de persistencia) puede diagramarse a partir de comportamiento real, porque ninguno existe. Los flujos a continuación diagraman las dos cosas que realmente ocurren al interactuar con este repositorio: el intento de compilación/lanzamiento (y por qué falla), y la resolución de dependencias, que sí tiene éxito.
+
+### Flujo de Intento de Lanzamiento de la App (`flutter run`)
 
 ```mermaid
 sequenceDiagram
-    actor Usuario
-    participant FAB as FloatingActionButton
-    participant State as _MyHomePageState
-    participant Flutter as Flutter Framework
+    autonumber
+    participant U as 👤 Desarrollador
+    participant CLI as 🛠️ CLI flutter
+    participant PUB as 📦 pub (resolver)
+    participant ENG as ⚙️ Flutter Engine
+    participant LIB as ❌ lib/main.dart
 
-    Usuario->>FAB: onPressed (toque)
-    FAB->>State: _incrementCounter()
-    State->>State: setState(() => _counter++)
-    State->>Flutter: markNeedsBuild()
-    Flutter->>State: build(context)
-    State-->>Flutter: árbol de widgets actualizado
-    Flutter-->>Usuario: renderiza la UI actualizada
+    U->>CLI: flutter run
+    CLI->>PUB: resolver dependencias (pubspec.lock)
+    PUB-->>CLI: OK — 40 paquetes resueltos
+    CLI->>ENG: localizar archivo objetivo lib/main.dart
+    ENG->>LIB: intentar leer el entrypoint
+    LIB-->>ENG: Archivo no encontrado
+    ENG-->>CLI: Error — "Target file \"lib/main.dart\" not found"
+    CLI-->>U: Build abortado, ninguna app lanzada
 ```
 
-### 5.4 Diagrama de Actividades
+### Flujo de Resolución de Dependencias (`flutter pub get`) — exitoso
 
 ```mermaid
 flowchart TD
-    A([Inicio]) --> B[La app inicia, _counter = 0]
-    B --> C[Muestra Scaffold con el contador]
-    C --> D{¿El usuario tocó el FAB?}
-    D -- Sí --> E[_incrementCounter se ejecuta]
-    E --> F[setState actualiza _counter]
-    F --> G[build reconstruye el árbol de widgets]
-    G --> C
-    D -- No --> C
+    START([flutter pub get]) --> READ[Leer pubspec.yaml]
+    READ --> CHECKSDK{SDK Dart\nen rango 3.6.1-4.0.0?}
+    CHECKSDK -- No --> FAIL1([Abortar: SDK incompatible])
+    CHECKSDK -- Sí --> RESOLVE[Resolver shared_preferences ^2.2.2\n+ google_fonts ^4.0.4\n+ grafo transitivo]
+    RESOLVE --> LOCK[Escribir / verificar pubspec.lock]
+    LOCK --> DONE([Éxito — 40 paquetes disponibles])
+
+    style START fill:#1565C0,color:#fff
+    style DONE fill:#2E7D32,color:#fff
+    style FAIL1 fill:#B71C1C,color:#fff
 ```
 
-### 5.5 Diagrama de Máquina de Estados
+### Ciclo Planificado de SharedPreferences (no implementado — estado objetivo)
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Creado : createState()
-    Creado --> Inactivo : initState()
-    Inactivo --> Actualizando : _incrementCounter()
-    Actualizando --> Inactivo : setState() completado / build()
-    Inactivo --> Descartado : dispose()
-    Descartado --> [*]
+    [*] --> AppStart
+    AppStart --> LoadingPrefs: SharedPreferences.getInstance()
+    LoadingPrefs --> Idle: valor leído (o predeterminado)
+    Idle --> Saving: acción del usuario dispara setX()
+    Saving --> Idle: escritura confirmada
+    Idle --> AppRestart: proceso terminado
+    AppRestart --> LoadingPrefs: el valor persiste en disco
+    note right of LoadingPrefs
+        Totalmente planificado.
+        No existe lib/main.dart
+        para implementar esta máquina de estados.
+    end note
 ```
-
-### 5.6 Diagrama de Componentes
-
-```mermaid
-graph TD
-    main[main.dart] --> MyApp
-    MyApp --> MaterialApp
-    MaterialApp --> MyHomePage
-    MyHomePage --> Scaffold
-    Scaffold --> AppBar
-    Scaffold --> Center
-    Center --> Column
-    Column --> Text1["Text: etiqueta estática"]
-    Column --> Text2["Text: valor del contador"]
-    Scaffold --> FAB[FloatingActionButton]
-```
-
-</details>
 
 ---
 
-## 🏗️ 6. Diagrama de Arquitectura y Diagrama de Flujo
+</details>
+
+## 🔐 Seguridad
 
 <details>
-<summary>▶ Clic para expandir el <b>Diagrama de Arquitectura y Diagrama de Flujo</b></summary>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
 
-### 6.1 Visión General de la Arquitectura
+### Controles Implementados
 
-La app sigue una **arquitectura reactiva ligera "View + State"** — un análogo simplificado de MVC, donde el objeto `State` desempeña tanto el rol de *Controller* (manejo de eventos) como de *Model* (almacenamiento de datos).
+| Control | Implementación | Efecto |
+|---------|---------------|--------|
+| 🌐 **Ningún permiso de red declarado** | `INTERNET` ausente de `android/app/src/main/AndroidManifest.xml` | El runner Android no puede hacer llamadas de red incluso después de agregar código, a menos que se agregue el permiso |
+| 🔒 **Ningún SDK de terceros de analítica/anuncios** | Solo `shared_preferences` y `google_fonts` declarados en `pubspec.yaml` | Superficie de ataque / fuga de datos mínima por defecto |
+| 📦 **Grafo de dependencias fijado** | `pubspec.lock` fija cada versión resuelta, incluyendo transitivas | Builds reproducibles; sin desviación silenciosa de versión |
+| 🚫 **`publish_to: 'none'`** | `pubspec.yaml` | Evita la publicación accidental de este andamio en pub.dev |
+| 🧾 **`.gitignore` estándar de Flutter** | `.gitignore` raíz | Mantiene `build/`, `.dart_tool/` y rutas locales del SDK fuera del control de versiones |
 
-```mermaid
-graph TD
-    subgraph View
-        Build["build() — árbol de widgets"]
-    end
-    subgraph "State / Controller"
-        StateObj[_MyHomePageState]
-        Handler[_incrementCounter]
-    end
-    subgraph Model
-        Counter["_counter : int"]
-    end
+### Limitaciones de Seguridad Conocidas
 
-    User((Usuario)) -->|toque| Handler
-    Handler --> Counter
-    Handler --> StateObj
-    StateObj -->|setState| Build
-    Counter --> Build
-    Build -->|renderiza| User
+> [!WARNING]
+> Como la capa de aplicación no existe, la mayoría de las preocupaciones de seguridad convencionales (validación de entrada, autenticación, datos en tránsito) aún no son aplicables, pero la ausencia misma, junto con los archivos locales presentes, conlleva advertencias reales.
+
+| Limitación | Riesgo | Ruta de mitigación |
+|------------|------|-----------------|
+| 🧑‍💻 **`android/local.properties` presente en el árbol de trabajo** | Contiene una ruta local del SDK específica de la máquina; si se llegara a confirmar, filtra la estructura local de archivos | Confirmar que permanece listado en `.gitignore` (lo está, por la plantilla predeterminada de Flutter) y que nunca se agrega a la fuerza |
+| 🗄️ **El almacenamiento planificado de SharedPreferences no está cifrado por diseño** | `shared_preferences` persiste valores en texto plano en el dispositivo (o `localStorage` en web); inadecuado para secretos | Usar `flutter_secure_storage` en su lugar si algún valor futuro es sensible |
+| 📛 **`applicationId` / `namespace` usan ambos el placeholder `com.example.projeto_3`** | Publicar bajo `com.example.*` es rechazado tanto por Play Store como por App Store | Cambiar el applicationId/bundle identifier antes de cualquier lanzamiento real |
+| 🔓 **Android `exported="true"` en `MainActivity`** | Necesario para el intent filter de lanzamiento, pero combinado con futuros intent filters de deep-link podría ampliar la superficie de ataque | Revisar los componentes exportados nuevamente una vez que se agreguen `lib/` y cualquier manejo de intents |
+| 🧪 **Ninguna puerta de CI/lint aplicada actualmente** | Nada impide confirmar código Dart roto o inseguro una vez que se agregue `lib/` | Agregar un workflow de CI que ejecute `flutter analyze` y `flutter test` en cada push |
+| 🧬 **`flutter_lints` no fijado en `pubspec.yaml`** | `analysis_options.yaml` referencia `package:flutter_lints/flutter.yaml`, pero el paquete no es una dependencia declarada | Agregar `flutter_lints` explícitamente en `dev_dependencies` |
+
+---
+
+</details>
+
+## 🚀 Instalación & Ejecución
+
+<details>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
+
+### Requisitos Previos
+
+```bash
+# Flutter SDK >= 3.24.0 (según pubspec.lock sdks.flutter)
+flutter --version
+
+# Dart SDK >=3.6.1 <4.0.0 viene empaquetado con el Flutter SDK correspondiente
+dart --version
+
+# Verificar la salud del toolchain para cada plataforma objetivo pretendida
+flutter doctor -v
 ```
 
-### 6.2 Diagrama de Flujo de la Aplicación
+### Compilación
+
+> [!WARNING]
+> Cada comando a continuación fallará actualmente en la etapa de "localizar entrypoint", porque `lib/main.dart` no existe. Se documentan como los comandos reales y correctos para esta forma de proyecto — la corrección es agregar `lib/main.dart`, no cambiar estos comandos.
+
+```bash
+# Obtener y fijar dependencias — este paso tiene éxito hoy
+flutter pub get
+
+# Análisis estático — actualmente no reporta lib/ para analizar
+flutter analyze
+
+# APK Android debug — actualmente falla: "Target file lib/main.dart not found"
+flutter build apk --debug
+
+# Paquete web de release — mismo modo de falla
+flutter build web
+
+# Build de escritorio Windows — mismo modo de falla
+flutter build windows
+
+# Build de escritorio macOS (en un host Mac) — mismo modo de falla
+flutter build macos
+```
+
+### Ejecución
+
+```bash
+# Listar dispositivos/emuladores disponibles
+flutter devices
+
+# Ejecutar en un dispositivo o emulador conectado — actualmente falla al buscar el entrypoint
+flutter run
+
+# Ejecutar en Chrome para depuración web — mismo modo de falla
+flutter run -d chrome
+
+# Ejecutar contra un archivo objetivo específico explícitamente (aún falla, archivo ausente)
+flutter run -t lib/main.dart
+```
+
+**Para que este proyecto sea realmente ejecutable**, cree `lib/main.dart` con un `MaterialApp` mínimo (compatible con el nombre `MyApp` ya referenciado por `test/widget_test.dart`), y luego ejecute nuevamente los comandos anteriores.
+
+### Objetivos de Plataforma / Scripts
+
+| Objetivo | Propósito |
+|--------|---------|
+| `flutter pub get` | Resuelve y fija dependencias (funciona hoy) |
+| `flutter analyze` | Ejecuta análisis estático contra `lib/` y `test/` (sin `lib/` para analizar hoy) |
+| `flutter test` | Ejecuta la suite de pruebas de widget (falla en la compilación hoy) |
+| `flutter build apk` / `appbundle` | Artefactos de release Android (bloqueado por la ausencia del entrypoint) |
+| `flutter build ios` | Build de release iOS, requiere macOS + Xcode (bloqueado por la ausencia del entrypoint) |
+| `flutter build web` | Paquete web estático en `build/web` (bloqueado por la ausencia del entrypoint) |
+| `flutter build windows` | `.exe` de Windows vía CMake/MSBuild (bloqueado por la ausencia del entrypoint) |
+| `flutter build macos` | `.app` de macOS vía Xcode (bloqueado por la ausencia del entrypoint) |
+
+### Configuración de Compilación
+
+| Ajuste | Valor | Declarado en |
+|---------|-------|-------------|
+| `name` | `projeto_3` | `pubspec.yaml` |
+| `version` | `1.0.0+1` | `pubspec.yaml` |
+| Rango del SDK Dart | `>=3.6.1 <4.0.0` | `pubspec.yaml` `environment.sdk` |
+| Piso del SDK Flutter | `>=3.24.0` | `pubspec.lock` `sdks.flutter` |
+| `applicationId` / `namespace` Android | `com.example.projeto_3` | `android/app/build.gradle` |
+| `compileSdk` / `minSdk` / `targetSdk` Android | Predeterminados provistos por Flutter (`flutter.compileSdkVersion`, etc.) | `android/app/build.gradle` |
+| `sourceCompatibility` / `targetCompatibility` Android | Java 8 | `android/app/build.gradle` `compileOptions` |
+| Firma Android (release) | Usa la configuración de firma debug | `android/app/build.gradle` `buildTypes.release` |
+
+---
+
+</details>
+
+## 🧪 Pruebas Automatizadas
+
+<details>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
+
+### Arquitectura de Pruebas
 
 ```mermaid
-flowchart TD
-    Start([main]) --> Run["runApp(MyApp())"]
-    Run --> Build1["MyApp.build → MaterialApp"]
-    Build1 --> Home[MyHomePage]
-    Home --> CreateState["createState() → _MyHomePageState"]
-    CreateState --> BuildUI["build() → Scaffold UI"]
-    BuildUI --> Wait{Espera interacción}
-    Wait -->|Toque en FAB| Increment[_incrementCounter]
-    Increment --> SetState[setState]
-    SetState --> BuildUI
-    Wait -->|App cerrada| End([Fin])
+flowchart TB
+    subgraph SUITE["🧪 test/ — el único conjunto de pruebas fuente presente"]
+        WT["widget_test.dart\n─────────────\ntestWidgets 'Counter increments smoke test'\nimporta package:projeto_3/main.dart"]
+    end
+    subgraph MISSING["❌ Objetivo ausente"]
+        MAIN["lib/main.dart\n─────────────\nNo existe"]
+    end
+    subgraph RESULT["🚫 Resultado"]
+        FAIL["flutter test\n─────────────\nFalla en tiempo de compilación\n0 pruebas realmente ejecutadas"]
+    end
+
+    WT -->|importa| MAIN
+    MAIN -.->|ausente| FAIL
+
+    style SUITE fill:#1e3a5f,color:#fff
+    style MISSING fill:#3a1a1a,color:#fff
+    style RESULT fill:#B71C1C,color:#fff
 ```
+
+| Conjunto fuente | Ubicación | Runtime | Estado |
+|------------|----------|---------|--------|
+| Prueba de widget | `test/widget_test.dart` | `flutter_test` en la Dart VM | ⚠️ Presente pero no compila — importa el `package:projeto_3/main.dart` ausente |
+| Pruebas unitarias | — | — | ⬜ Ninguna presente |
+| Pruebas de integración | — | — | ⬜ Ninguna presente, sin directorio `integration_test/` |
+| Pruebas nativas de plataforma | `macos/RunnerTests/RunnerTests.swift` | XCTest (solo macOS) | Placeholder generado, no relacionado con la lógica de aplicación Dart |
+
+### Ejecutando las Pruebas
+
+```bash
+# Intentar ejecutar la suite de pruebas de widget
+flutter test
+# Resultado esperado hoy: error de análisis/compilación —
+# "Error: Error when reading 'lib/main.dart': No such file or directory"
+
+# Una vez que existan lib/main.dart y MyApp, este se convierte en el comando correcto para verificarlos:
+flutter test test/widget_test.dart -r expanded
+```
+
+### Lista de Verificación de Aceptación Manual
+
+Dado que la app no puede compilarse ni lanzarse hoy, esta lista funciona también como la **definición de terminado** para un primer `lib/main.dart` funcional.
+
+| # | Escenario | Resultado esperado |
+|---|----------|-----------------|
+| 1 | Ejecutar `flutter pub get` | Se completa con 0 errores (ya verdadero hoy) |
+| 2 | Ejecutar `flutter analyze` tras agregar `lib/main.dart` | 0 problemas, o solo advertencias de lint |
+| 3 | Ejecutar `flutter run -d chrome` | La app se lanza en una pestaña del navegador sin el error "target file not found" |
+| 4 | Ejecutar `flutter test` | `widget_test.dart` compila y sus dos aserciones pasan |
+| 5 | Reiniciar la app en frío dos veces seguidas | Un valor escrito en `SharedPreferences` en la ejecución 1 es legible en la ejecución 2 |
+| 6 | Inspeccionar el texto renderizado | Al menos un widget `Text` usa un estilo `GoogleFonts.*`, no el predeterminado de la plataforma |
+| 7 | Compilar `flutter build apk --debug` | Produce `app-debug.apk` sin errores |
+| 8 | Compilar `flutter build web` | Produce un paquete `build/web` que se sirve sin errores de consola |
+
+---
+
+</details>
+
+## 📊 Métricas & Monitoreo
+
+<details>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
+
+### Métricas del Código Base
+
+| Métrica | Valor |
+|--------|-------|
+| Archivos de aplicación Dart (`lib/`) | **0** |
+| Archivos de prueba Dart | 1 (`test/widget_test.dart`, no compila) |
+| Líneas de código de aplicación Dart | 0 |
+| Líneas de código de prueba Dart | 31 |
+| Dependencias directas declaradas | 2 (`shared_preferences`, `google_fonts`) |
+| Total de paquetes resueltos (`pubspec.lock`) | 40 |
+| Archivos fuente de runner de plataforma | 5 (`MainActivity.kt`, `AppDelegate.swift` iOS, `AppDelegate.swift` macOS, `flutter_window.cpp`, `index.html`) |
+| Plataformas objetivo con andamio | 5 (Android, iOS, macOS, Windows, Web) |
+| Assets de ícono de app declarados | 5 densidades mipmap de Android + conjuntos de íconos iOS/macOS/web |
+
+### Señales de Runtime
+
+| Señal | Fuente | Dónde observar |
+|--------|--------|------------------|
+| Resultado de la resolución de dependencias | `flutter pub get` | Código de salida + output de la terminal |
+| Error de entrypoint ausente | `flutter run`, `flutter build *` | "Target file \"lib/main.dart\" not found" en el output de la terminal |
+| Falla de compilación de prueba | `flutter test` | Error del analyzer Dart referenciando `package:projeto_3/main.dart` |
+| Salud del toolchain | `flutter doctor -v` | Marcas de correcto/incorrecto por plataforma |
+
+### Comandos de Diagnóstico Útiles
+
+```bash
+# Confirmar que lib/ realmente no existe (PowerShell)
+Test-Path .\lib
+
+# Confirmar que lib/ realmente no existe (bash)
+[ -d lib ] && echo "lib/ existe" || echo "lib/ está ausente"
+
+# Contar archivos Dart en cualquier lugar del repositorio
+Get-ChildItem -Recurse -Filter *.dart | Measure-Object | Select-Object -ExpandProperty Count
+
+# Inspeccionar el árbol completo de dependencias resueltas
+flutter pub deps
+
+# Verificar dependencias desactualizadas / actualizaciones disponibles para las dos dependencias directas
+flutter pub outdated
+```
+
+### Códigos de Resultado Estandarizados (intentos de build/prueba)
+
+| Código / Señal | Significado |
+|------|---------|
+| `0` (de `flutter pub get`) | Resolución de dependencias exitosa |
+| Distinto de cero (de `flutter run` / `flutter build *`) | Abortado — entrypoint objetivo `lib/main.dart` no encontrado |
+| Distinto de cero (de `flutter test`) | Abortado — el analyzer no puede resolver `package:projeto_3/main.dart` |
+| `flutter doctor` `[✓]` | Componente del toolchain saludable |
+| `flutter doctor` `[✗]` | Componente del toolchain ausente o mal configurado |
+
+---
+
+</details>
+
+## ⚠️ Limitaciones Conocidas
+
+<details>
+<summary>▶️ <strong>Haga clic para expandir / contraer esta sección</strong></summary>
+
+> [!IMPORTANT]
+> Este repositorio es un **andamio Flutter, no una aplicación funcional**. Su directorio `lib/`, que debería contener cada línea de código de aplicación Dart, no existe. Este es el hecho más importante sobre el proyecto y se declara aquí de forma directa: `flutter run`, `flutter build *` y `flutter test` fallan todos hoy por esta razón.
+
+| Categoría | Problema | Estado |
+|----------|-------|--------|
+| 🚫 **Entrypoint ausente** | Sin `lib/main.dart`, la app no puede lanzarse en ninguna plataforma | ⚠️ Abierto — máxima prioridad |
+| 🧪 **Suite de pruebas rota** | `test/widget_test.dart` importa `package:projeto_3/main.dart`, que no existe; `flutter test` falla en tiempo de compilación | ⚠️ Abierto |
+| 🗄️ **Dependencia declarada sin usar** | `shared_preferences` se resuelve (`2.3.5`) pero nunca se importa en ninguna parte del repositorio | ⚠️ Abierto |
+| 🔤 **Dependencia declarada sin usar** | `google_fonts` se resuelve (`4.0.5`) pero nunca se importa en ninguna parte del repositorio | ⚠️ Abierto |
+| 📛 **ID de aplicación de marcador de posición** | `com.example.projeto_3` se usa tanto para el `applicationId` de Android como para el andamio del bundle iOS; la publicación en tiendas requeriría cambiarlo | ⚠️ Abierto |
+| 🧹 **`flutter_lints` no fijado** | `analysis_options.yaml` incluye `package:flutter_lints/flutter.yaml`, pero el paquete está ausente de `pubspec.yaml` `dev_dependencies` | ⚠️ Abierto |
+| 🌐 **Metadatos web genéricos** | `web/index.html` y `web/manifest.json` aún llevan la descripción predeterminada `"A new Flutter project."`, no la descripción de demo de SharedPreferences de `pubspec.yaml` | ⚠️ Abierto |
+| 🔐 **Firma debug usada en builds Android de release** | `android/app/build.gradle` establece `signingConfig = signingConfigs.debug` para el tipo de build `release` | ⚠️ Abierto — debe reemplazarse antes de cualquier lanzamiento real |
+| 🧾 **Ninguna configuración de CI presente** | No se encontró ningún `.github/workflows/` ni otra definición de CI en el repositorio | ⚠️ Abierto |
+| 📄 **La documentación anterior exageraba la funcionalidad** | Revisiones anteriores de este README describían pantallas y reglas de negocio basadas en SharedPreferences que no existen en el código fuente; esta revisión reemplaza esas afirmaciones por el estado verificado anterior | ✅ Corregido (en esta revisión) |
+| 🖥️ **Artefactos de build de escritorio/web excluidos intencionalmente** | `build/`, `.dart_tool/` y los directorios `ephemeral/` de plataforma están en `.gitignore` | ➕ Intencional — práctica estándar de Flutter |
+
+> [!TIP]
+> El siguiente paso de mayor valor es escribir `lib/main.dart`: un `MaterialApp` mínimo envuelto en un widget `MyApp` (para satisfacer el import de prueba ya existente), leyendo y escribiendo un valor vía `SharedPreferences.getInstance()`, y estilizando al menos un widget `Text` con `GoogleFonts`. Ese único archivo convertiría cada requisito ⬜ Planificado anterior en un ✅ o ⚠️ verificable, y haría que `flutter run`, `flutter test` y cada comando `flutter build *` tuvieran éxito realmente.
 
 </details>
 
 ---
 
-## 🔑 El Corazón del Estado — Análisis del Código
-
-> Toda la lógica interactiva reside en `lib/main.dart`. El flujo de datos es simple, directo y poderoso.
-
-```dart
-// 1. El StatefulWidget declara que posee estado mutable
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-// 2. El State Object almacena y gestiona el dato mutable
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0; // ← EL ESTADO: el dato que puede cambiar
-
-  void _incrementCounter() {
-    setState(() {
-      // 3. setState() notifica a Flutter y dispara el rebuild de la UI
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    // 4. build() se llama de nuevo, mostrando el nuevo valor de _counter
-    return Scaffold(
-      appBar: AppBar(title: Text(widget.title)),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text('Has presionado el botón esta cantidad de veces:'),
-            Text(
-              '$_counter', // ← El estado se refleja aquí
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter, // ← Evento del usuario
-        tooltip: 'Incrementar',
-        child: const Icon(Icons.add),
-      ),
-    );
-  }
-}
-```
-
-**Flujo resumido:**
-
-```
-👆 El usuario presiona el botón
-        ↓
-⚡ Se llama a _incrementCounter()
-        ↓
-📦 setState() incrementa _counter
-        ↓
-🔄 Flutter llama a build() nuevamente
-        ↓
-🖥️ La UI se redibuja con el nuevo valor
-```
-
----
-
-## 🚀 Primeros Pasos
-
-### 📋 Requisitos Previos
-
-| Requisito | Detalle |
-|:----------|:--------|
-| **Flutter SDK** | Versión **3.x.x o superior**, instalada y configurada en el `PATH`. |
-| **Editor de Código** | Se recomienda **VS Code** (con la extensión de Flutter) o **Android Studio**. |
-| **Dispositivo/Emulador** | Android, iOS, Chrome (web) o Desktop, configurado y en ejecución. |
-
----
-
-### 🔧 Paso a Paso
-
-**1. Clona el repositorio:**
-
-```bash
-git clone https://github.com/VictorHJesusSantiago/projeto-flutter-1.git
-cd projeto-flutter-1
-```
-
-**2. Instala las dependencias:**
-
-```bash
-# Este proyecto no tiene dependencias externas,
-# pero este es el comando estándar de Flutter:
-flutter pub get
-```
-
-**3. Verifica tu entorno Flutter:**
-
-```bash
-flutter doctor
-```
-
-**4. Ejecuta la aplicación:**
-
-```bash
-# En el dispositivo predeterminado (emulador o físico)
-flutter run
-
-# Específicamente en Chrome (Web)
-flutter run -d chrome
-
-# Listar todos los dispositivos disponibles
-flutter devices
-```
-
----
-
-### 🛰️ Plataformas Soportadas
-
-| Plataforma | Comando | Estado |
-|:-----------|:--------|:------:|
-| 🤖 **Android** | `flutter run -d android` | ✅ Soportado |
-| 🍎 **iOS** | `flutter run -d ios` | ✅ Soportado |
-| 🌐 **Web (Chrome)** | `flutter run -d chrome` | ✅ Soportado |
-| 🪟 **Windows** | `flutter run -d windows` | ✅ Soportado |
-| 🐧 **Linux** | `flutter run -d linux` | ✅ Soportado |
-| 🍏 **macOS** | `flutter run -d macos` | ✅ Soportado |
-
----
-
-## 📂 Estructura de Archivos
-
-```plaintext
-projeto-flutter-1/
-│
-├── 📁 android/                    # ⚙️  Configuración y código nativo de Android
-├── 📁 ios/                        # ⚙️  Configuración y código nativo de iOS
-├── 📁 linux/                      # ⚙️  Configuración nativa de Linux
-├── 📁 macos/                      # ⚙️  Configuración nativa de macOS
-├── 📁 windows/                    # ⚙️  Configuración nativa de Windows
-├── 📁 web/                        # ⚙️  Configuración nativa de Web
-│
-├── 📁 lib/
-│   └── 📄 main.dart               # ✨ PUNTO DE ENTRADA — Toda la lógica de la app
-│
-├── 📁 test/
-│   └── 📄 widget_test.dart        # 🧪 Test de widget predeterminado de Flutter
-│
-├── 📄 pubspec.yaml                # 📦 Metadatos, dependencias y assets del proyecto
-├── 📄 analysis_options.yaml       # 🔍 Reglas de lint de Dart
-└── 📄 .gitignore                  # 🚫 Archivos ignorados por Git
-```
-
----
-
-## 🤝 Cómo Contribuir
-
-> ¡Las contribuciones hacen que la comunidad open-source sea un lugar increíble para aprender y crecer! Cualquier mejora es muy apreciada.
-
-| Paso | Acción | Comando |
-|:-----:|:-----|:--------|
-| 1️⃣ | **Fork** | Crea un fork del repositorio en tu propia cuenta. |
-| 2️⃣ | **Branch** | Crea tu rama de funcionalidad. | `git checkout -b feature/NuevaFuncionalidad` |
-| 3️⃣ | **Commit** | Guarda tus cambios con un mensaje claro. | `git commit -m 'feat: Agrega NuevaFuncionalidad'` |
-| 4️⃣ | **Push** | Sube la rama al repositorio remoto. | `git push origin feature/NuevaFuncionalidad` |
-| 5️⃣ | **Pull Request** | Abre un PR detallando los cambios realizados. | — |
-
 <div align="center">
 
-<br>
-
-**Si este proyecto te fue útil para tus estudios, ¡deja una ⭐️ en el repositorio!**
-
-</div>
-
 ---
 
-## 👨‍💻 Autor
+### 📦 Projeto-Fluter-3
 
-<div align="center">
+*Un andamio a la espera de su primera línea de Dart*
 
-<br>
+[![Flutter](https://img.shields.io/badge/Construido%20con-flutter%20create-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev/)
+[![Dart](https://img.shields.io/badge/Lenguaje-Dart-0175C2?style=flat-square&logo=dart&logoColor=white)](https://dart.dev/)
+[![Estado](https://img.shields.io/badge/lib%2F-Ausente-E53935?style=flat-square)]()
+[![Intención](https://img.shields.io/badge/Intenci%C3%B3n-Demo%20SharedPreferences-13B9FD?style=flat-square)]()
 
-**Victor H. J. Santiago**
+<br/>
 
-<br>
-
-[![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/VictorHJesusSantiago)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/victor-henrique-de-jesus-santiago/)
-
-</div>
-
----
-
-## 📄 Licencia
-
-<div align="center">
-
-Este proyecto está distribuido bajo la **Licencia MIT**.
-Consulta el archivo [`LICENSE`](./LICENSE) en el repositorio para más información.
-
-![License](https://img.shields.io/badge/Licencia-MIT-blue?style=for-the-badge)
-
-</div>
-
----
-
-<div align="center">
-
-*Hecho con 💙 y Flutter por **Victor H. J. Santiago***
+```
+"Un manifiesto es una promesa, no una prueba.
+ Este todavía espera el código que la cumpla."
+```
 
 </div>
